@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.DS_Store
+
+# runtime data
+apps/**/data/*.json
+apps/**/data/*.db
+apps/**/data/*.sqlite
+apps/**/.cert/
+
+# env
+.env
+.env.*
+

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1220" />
+    <meta name="description" content="Офлайн PWA: список задач/заметок, push-уведомления, напоминания." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+    <title>Заметки (PWA)</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__row">
+        <div class="brand">Заметки</div>
+        <nav class="nav">
+          <a href="/" class="nav__link">Задачи</a>
+          <a href="/about.html" class="nav__link">О нас</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <div class="row">
+          <div class="grow">
+            <h1 class="title">Список задач</h1>
+            <div class="hint">Работает офлайн. Данные сохраняются в localStorage.</div>
+          </div>
+          <div class="row">
+            <button id="btnSub" class="btn btn--ghost" type="button">Включить уведомления</button>
+            <button id="btnUnsub" class="btn btn--ghost" type="button">Отключить уведомления</button>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <form id="taskForm" class="row" autocomplete="off">
+          <input id="taskText" class="input grow" placeholder="Например: купить молоко" />
+          <input id="taskReminder" class="input" type="datetime-local" />
+          <button class="btn" type="submit">Добавить</button>
+        </form>
+
+        <div class="spacer"></div>
+        <div id="view"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

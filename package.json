@@ -1,0 +1,19 @@
+{
+  "name": "frontend-backend-practices",
+  "version": "1.0.0",
+  "description": "Практические занятия: фронтенд + бэкенд (семестр 4, 2025/2026)",
+  "scripts": {
+    "dev:shop-server": "npm --workspace apps/shop-server run dev",
+    "dev:shop-client": "npm --workspace apps/shop-client run dev",
+    "dev:pwa": "npm --workspace apps/pwa-notes run dev",
+    "dev:shop": "concurrently -n api,ui -c green,cyan \"npm run dev:shop-server\" \"npm run dev:shop-client\"",
+    "dev:all": "concurrently -n api,ui,pwa -c green,cyan,magenta \"npm run dev:shop-server\" \"npm run dev:shop-client\" \"npm run dev:pwa\""
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "private": true,
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}

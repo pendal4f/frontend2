@@ -1,0 +1,103 @@
+$radius: 18px;
+$accent: #7c5cff;
+
+@mixin clamp-lines($lines) {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+}
+
+.card {
+  border-radius: $radius;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  transition: transform 140ms ease, border-color 140ms ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(124, 92, 255, 0.35);
+  }
+
+  &__media {
+    aspect-ratio: 4 / 3;
+    background: rgba(0, 0, 0, 0.18);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  &__body {
+    padding: 12px 12px 14px;
+    display: grid;
+    gap: 6px;
+  }
+
+  &__titleRow {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: baseline;
+  }
+
+  &__title {
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    @include clamp-lines(1);
+  }
+
+  &__price {
+    font-weight: 800;
+    color: white;
+    background: linear-gradient(180deg, rgba(124, 92, 255, 1), rgba(87, 62, 255, 1));
+    padding: 6px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  &__meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 13px;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    b {
+      color: rgba(255, 255, 255, 0.92);
+    }
+  }
+
+  &__desc {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 13px;
+    line-height: 1.35;
+    @include clamp-lines(2);
+  }
+
+  &__action {
+    margin-top: 6px;
+    display: flex;
+    justify-content: flex-end;
+
+    a {
+      color: $accent;
+      font-weight: 700;
+    }
+  }
+}
+
